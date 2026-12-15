@@ -1,0 +1,11 @@
+# Результаты сборки
+Debug/
+Release/
+
+# Локальные настройки CubeIDE
+.metadata/
+**/.settings/language.settings.xml
+
+# Служебные файлы macOS и Windows
+.DS_Store
+Thumbs.db
