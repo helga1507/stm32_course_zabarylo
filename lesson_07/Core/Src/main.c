@@ -121,14 +121,25 @@ int main(void)
   while (1)
   {
 
-  	new_button_state = debounce(old_button_state);
+//  	new_button_state = debounce(old_button_state);
+//
+//  	if (new_button_state == false && old_button_state == true) {
+//			num = num > 8  ? 0 : num + 1 ;
+//			show_number(num);
+//		}
+//
+//  	old_button_state = new_button_state;
 
-  	if (new_button_state == false && old_button_state == true) {
-			num = num > 8  ? 0 : num + 1 ;
-			show_number(num);
-		}
+  	const bool isButtonOn = !HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_0);
 
-  	old_button_state = new_button_state;
+  	while(isButtonOn) {
+
+  	}
+
+  	for (uint8_t i = 0; i <= 9; i++) {
+  		show_number(i);
+  		HAL_Delay(1200);
+  	}
 
     /* USER CODE END WHILE */
 
@@ -210,6 +221,12 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_PULLUP;
   HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
 
+  /*Configure GPIO pin : PC1 */
+  GPIO_InitStruct.Pin = GPIO_PIN_1;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_FALLING;
+  GPIO_InitStruct.Pull = GPIO_PULLUP;
+  HAL_GPIO_Init(GPIOC, &GPIO_InitStruct);
+
   /*Configure GPIO pins : PB10 PB3 PB4 PB5 */
   GPIO_InitStruct.Pin = GPIO_PIN_10|GPIO_PIN_3|GPIO_PIN_4|GPIO_PIN_5;
   GPIO_InitStruct.Mode = GPIO_MODE_OUTPUT_PP;
@@ -230,6 +247,10 @@ static void MX_GPIO_Init(void)
   GPIO_InitStruct.Pull = GPIO_NOPULL;
   GPIO_InitStruct.Speed = GPIO_SPEED_FREQ_LOW;
   HAL_GPIO_Init(GPIOA, &GPIO_InitStruct);
+
+  /* EXTI interrupt init*/
+  HAL_NVIC_SetPriority(EXTI1_IRQn, 0, 0);
+  HAL_NVIC_EnableIRQ(EXTI1_IRQn);
 
   /* USER CODE BEGIN MX_GPIO_Init_2 */
 
