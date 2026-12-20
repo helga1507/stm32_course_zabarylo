@@ -40,7 +40,7 @@
 #define SEG_DP_0	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_7, 0)
 #define SEG_DP_1	HAL_GPIO_WritePin(GPIOC, GPIO_PIN_7, 1)
 
-int num = 0;
+ int num = 0;
 
 bool old_button_state = true;
 bool new_button_state = true;
@@ -130,13 +130,13 @@ int main(void)
 //
 //  	old_button_state = new_button_state;
 
-  	const bool isButtonOn = !HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_0);
+//  	const bool isButtonOn = !HAL_GPIO_ReadPin(GPIOC, GPIO_PIN_0);
+//
+//  	while(isButtonOn) {
+//
+//  	}
 
-  	while(isButtonOn) {
-
-  	}
-
-  	for (uint8_t i = 0; i <= 9; i++) {
+   	for (uint8_t i = 0; i <= 9; i++) {
   		show_number(i);
   		HAL_Delay(1200);
   	}
