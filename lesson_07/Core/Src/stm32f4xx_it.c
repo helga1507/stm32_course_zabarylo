@@ -23,10 +23,10 @@
 /* Private includes ----------------------------------------------------------*/
 /* USER CODE BEGIN Includes */
 
-void show_number(int num);
+//void show_number(int num);
 
 // declare variable from main
-extern int num;
+//extern int num;
 
 /* USER CODE END Includes */
 
@@ -212,14 +212,14 @@ void EXTI1_IRQHandler(void)
   /* USER CODE BEGIN EXTI1_IRQn 0 */
 
 //	num = 6;
-	show_number(4);
+//	show_number(4);
 
 // Delay library in interruption handler doesn't work in STM32
 //	HAL_Delay(3000);
 
 	// use empty cycle to make a delay
-	for (uint32_t i = 0; i <= 5000000; i++)
-		;
+//	for (uint32_t i = 0; i <= 5000000; i++)
+//		;
 
   /* USER CODE END EXTI1_IRQn 0 */
   HAL_GPIO_EXTI_IRQHandler(GPIO_PIN_1);

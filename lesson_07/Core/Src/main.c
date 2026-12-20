@@ -45,6 +45,7 @@
 bool old_button_state = true;
 bool new_button_state = true;
 
+
 /* USER CODE END Includes */
 
 /* Private typedef -----------------------------------------------------------*/
@@ -79,6 +80,24 @@ static void MX_GPIO_Init(void);
 /* USER CODE BEGIN 0 */
 void show_number(int num);
 bool debounce (bool old);
+
+
+// Where it comes from?
+// EXTI1_IRQHandler -> click right HAL_GPIO_EXTI_IRQHandler -> open declaration -> copy callback.
+// Why?
+// To keep all code in the same file (main) instead of searching changes in other files.
+// Original function in HAL_GPIO_EXTI_IRQHandler has "__weak":
+// it means, that if there are functions with the same names - the one without __weak will be run
+void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
+{
+	show_number(3);
+
+	// Delay library in interruption handler doesn't work in STM32
+	//	HAL_Delay(3000);
+
+		// use empty cycle to make a delay
+		for (uint32_t i = 0; i <= 5000000; i++);
+}
 
 /* USER CODE END 0 */
 
