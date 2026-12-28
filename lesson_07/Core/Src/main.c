@@ -90,11 +90,28 @@ bool debounce (bool old);
 // it means, that if there are functions with the same names - the one without __weak will be run
 void HAL_GPIO_EXTI_Callback(uint16_t GPIO_Pin)
 {
-	// This callback works for all interruptions, so we need to identify which port gave a signal
+
 	if (GPIO_Pin == GPIO_PIN_0) {
-		show_number(0);
-		for (uint32_t i = 0; i <= 5000000; i++);
+		// static by default = 0
+		// Static variable saves the value for another call and it keeps in the memory
+		// (regular variable is removed from the memory after finishing the function, static - no).
+		// Static variable initialized only once during compilation.
+		static unsigned long time_del;
+
+		if (HAL_GetTick() - time_del > 150) {
+			static uint8_t numb = 0;
+
+			numb = numb > 8  ? 0 : numb + 1 ;
+			show_number(numb);
+
+			time_del = HAL_GetTick();
+		}
 	}
+	// This callback works for all interruptions, so we need to identify which port gave a signal
+//	if (GPIO_Pin == GPIO_PIN_0) {
+//		show_number(0);
+//		for (uint32_t i = 0; i <= 5000000; i++);
+//	}
 
 	if (GPIO_Pin == GPIO_PIN_1) {
 		show_number(1);
@@ -170,10 +187,10 @@ int main(void)
 //
 //  	}
 
-   	for (uint8_t i = 0; i <= 9; i++) {
-  		show_number(i);
-  		HAL_Delay(1200);
-  	}
+//   	for (uint8_t i = 0; i <= 9; i++) {
+//  		show_number(i);
+//  		HAL_Delay(1200);
+//  	}
 
     /* USER CODE END WHILE */
 
